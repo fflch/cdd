@@ -1,0 +1,84 @@
+services:
+  cdd:
+    build: .
+    image: cdd:latest
+    container_name: cdd
+    ports:
+      - "8000:80"
+    depends_on:
+      - mariadb
+    networks:
+      - cdd-network
+    volumes:
+      - ./:/var/www/html
+    environment:
+      HOME: /tmp
+    user: "${UID:-1000}:${GID:-1000}"
+
+  mariadb:
+    image: mariadb:11
+    container_name: cdd_mariadb
+    restart: always
+    environment:
+      MYSQL_DATABASE: cdd
+      MYSQL_USER: cdd
+      MYSQL_PASSWORD: cdd
+      MYSQL_ROOT_PASSWORD: cdd
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - cdd-network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: cdd_phpmyadmin
+    restart: always
+    depends_on:
+      - mariadb
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mariadb
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: cdd
+    networks:
+      - cdd-network
+
+  selenium:
+    image: selenium/standalone-chrome
+    container_name: cdd_selenium
+    ports:
+      - "7900:7900"
+    networks:
+      - cdd-network
+    shm_size: 2gb
+
+  # No /etc/hosts do seu computador colocar a linha `127.0.0.1 auth.local` 
+  # particularidades do protocolo oAuth1 usado na USP
+  senhaunica-faker:
+    image: uspdev/senhaunica-faker
+    container_name: cdd_senhaunica-faker
+    ports:
+      - "3141:3141"
+    environment:
+          - APP_URL=http://auth.local:3141
+    networks:
+      cdd-network:
+        aliases:
+          - auth.local
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: cdd_mailpit
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # Interface Web
+    networks:
+      - cdd-network
+
+networks:
+  cdd-network:
+
+volumes:
+  mariadb_data:
