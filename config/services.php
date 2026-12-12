@@ -8,7 +8,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | This file is for storing the credentials for third party services such
-    | as Resend, Postmark, AWS, and more. This file provides the de facto
+    | as Mailgun, Postmark, AWS and more. This file provides the de facto
     | location for this type of information, allowing packages to have
     | a conventional file to locate the various service credentials.
     |
@@ -33,6 +33,23 @@ return [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Senha Única USP
+    |--------------------------------------------------------------------------
+    |
+    | Configurações para autenticação com a Senha Única da USP.
+    |
+    */
+
+    'senhaunica' => [
+        'client_id' => env('SENHAUNICA_KEY'),
+        'client_secret' => env('SENHAUNICA_SECRET'),
+        'redirect' => env('SENHAUNICA_CALLBACK', env('APP_URL').'/callback'),
+        'dev' => env('SENHAUNICA_DEV', false),
+        'debug' => env('SENHAUNICA_DEBUG', false),
     ],
 
 ];

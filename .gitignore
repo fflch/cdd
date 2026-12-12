@@ -25,6 +25,3 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
-
-# uspdev-theme folder
-public/vendor

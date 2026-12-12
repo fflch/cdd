@@ -3,29 +3,29 @@
     "name": "laravel/laravel",
     "type": "project",
     "description": "The skeleton application for the Laravel framework.",
-    "keywords": [
-        "laravel",
-        "framework"
-    ],
+    "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
         "php": "^8.3",
-        "laravel/framework": "^13.17",
+        "barryvdh/laravel-dompdf": "^3.1",
+        "laravel/framework": "^13.8",
+        "laravel/socialite": "^5.18",
         "laravel/tinker": "^3.0",
-        "league/flysystem-aws-s3-v3": "^3.35",
+        "league/csv": "^9.8",
+        "spatie/laravel-activitylog": "^4.10",
         "uspdev/laravel-usp-theme": "^2.8",
         "uspdev/senhaunica-socialite": "^4.5"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
-        "laravel/dusk": "^8.9",
+        "larastan/larastan": "^3.16",
+        "laravel/dusk": "^8.6",
         "laravel/pail": "^1.2.5",
         "laravel/pao": "^1.0.6",
         "laravel/pint": "^1.27",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
-        "phpunit/phpunit": "^12.5.12",
-        "uspdev/simple-crud-generator": "^1.0"
+        "phpunit/phpunit": "^12.5.12"
     },
     "autoload": {
         "psr-4": {
@@ -50,7 +50,7 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "@php artisan dev"
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite --kill-others"
         ],
         "test": [
             "@php artisan config:clear --ansi @no_additional_args",
