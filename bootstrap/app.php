@@ -15,6 +15,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Produção roda atrás de um proxy reverso que termina o TLS. Sem confiar
+        // nos headers X-Forwarded-*, o Laravel enxerga a requisição como HTTP,
+        // gera URLs http:// e o navegador bloqueia o POST de logout pela CSP
+        // (form-action 'self' não casa com esquema diferente). Se o proxy tiver
+        // IP fixo, troque '*' pela lista de IPs/sub-redes do proxy.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'admin' => CheckAdmin::class,
             'audit' => AuditAction::class,

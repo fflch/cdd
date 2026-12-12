@@ -6,7 +6,7 @@
 @if (($logout_method ?? 'POST') === 'POST')
     <form action="{{ $logoutAction }}" method="POST" class="form-inline" style="display:inline-block">
         @csrf
-        <button type="submit" class="login_logout_link" style="font-family: inherit;">
+        <button type="submit" class="login_logout_link" style="font-family: inherit; background: none; border: 0; padding: 0 0 0 5px; cursor: pointer;">
             <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Sair
         </button>
     </form>

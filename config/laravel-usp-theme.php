@@ -68,11 +68,14 @@ return [
     'app_url' => config('app.url'),
 
     // login e logout
+    // URLs absolutas a partir da raiz: não dependem da tag <base> (que é
+    // bloqueada pela CSP se o APP_URL estiver com esquema/host diferente) nem
+    // da página atual (ex.: /relatorios/logout).
     'logout_method' => 'POST',
-    'logout_url' => 'logout',
+    'logout_url' => '/logout',
     // O botão "Entrar" da tarja superior dispara DIRETAMENTE o OAuth da Senha
     // Única USP (1 clique), sem tela/card intermediário.
-    'login_url' => 'login/senhaunica',
+    'login_url' => '/login/senhaunica',
 
     // menus
     'menu' => $menu,
