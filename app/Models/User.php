@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Traits\HasRoles;
 use Uspdev\SenhaunicaSocialite\Traits\HasSenhaunica;
 
@@ -48,6 +49,22 @@ class User extends Authenticatable
     public function getAuthIdentifierName(): string
     {
         return 'codpes';
+    }
+
+    /**
+     * O pacote grava o JSON da Senha Única apenas quando `senhaunica.debug`
+     * está ativo, mas o partial da listagem de usuários consulta o disco
+     * padrão em toda renderização. Se FILESYSTEM_DISK apontar para "s3" sem
+     * o adaptador league/flysystem-aws-s3-v3 instalado, isso gera erro 500.
+     * Sem debug não há JSON para exibir, então nem tocamos no Storage.
+     */
+    public function hasSenhaunicaJson(): bool
+    {
+        if (! config('senhaunica.debug')) {
+            return false;
+        }
+
+        return Storage::exists('debug/oauth/'.$this->codpes.'.json');
     }
 
     public function isAdmin(): bool
