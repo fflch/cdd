@@ -226,6 +226,13 @@
             color: #b91c1c;
         }
 
+        /* Botão "Sair": mantém fundo e contraste no estado de clique (:active),
+           evitando que o texto branco fique invisível sobre fundo transparente. */
+        #skin_login_bar .login_logout_link:active {
+            background-color: var(--fflch-blue-800, #041f52);
+            color: #fff;
+        }
+
         @media (max-width: 767.98px) {
             .cdd-detail-header,
             .cdd-detail-heading,

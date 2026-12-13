@@ -6,7 +6,10 @@
 @if (($logout_method ?? 'POST') === 'POST')
     <form action="{{ $logoutAction }}" method="POST" class="form-inline" style="display:inline-block">
         @csrf
-        <button type="submit" class="login_logout_link" style="font-family: inherit; background: none; border: 0; padding: 0 0 0 5px; cursor: pointer;">
+        {{-- Não sobrescrever background/border/padding: a skin estiliza o
+             .login_logout_link (inclusive nos estados :hover/:focus/:active).
+             Sobrescrever o fundo deixava o texto branco invisível ao clicar. --}}
+        <button type="submit" class="login_logout_link" style="font-family: inherit; -webkit-appearance: none; appearance: none; cursor: pointer;">
             <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Sair
         </button>
     </form>
